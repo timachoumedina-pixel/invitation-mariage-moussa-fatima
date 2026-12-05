@@ -352,13 +352,281 @@
   position: relative;
   z-index: 1;
 }
+
+/* BOUTONS DE LOCALISATION */
+.location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 9px 16px;
+  background-color: #F3EAE0;
+  color: #4A3028;
+  border: 1px solid #DCC9B5;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.location-link:hover {
+  background-color: #4A3028;
+  color: #F8F3EB;
+  border-color: #4A3028;
+  transform: translateY(-2px);
+}
+
+
+/* GALERIE PHOTO - MOSAIQUE ELEGANTE */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 35px auto 0;
+  max-width: 850px;
+  align-items: start;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(74, 48, 40, 0.10);
+  transition: transform 0.3s ease;
+}
+
+.photo-gallery img:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 600px) {
+  .photo-gallery {
+    gap: 10px;
+    margin-top: 25px;
+  }
+}
+
+
+/* ECRAN D'OUVERTURE */
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f4ece1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.envelope-screen.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-message {
+  color: #795b4b;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin-bottom: 40px;
+}
+
+.envelope-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: min(340px, 85vw);
+}
+
+.envelope-art {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  perspective: 900px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #dfcdb9;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(74, 48, 40, 0.16);
+}
+
+.envelope-card {
+  position: absolute;
+  z-index: 1;
+  background: #fffaf2;
+  width: 80%;
+  height: 190px;
+  left: 10%;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #684536;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  transition: transform 1.1s ease;
+}
+
+.envelope-card small {
+  font-size: 16px;
+}
+
+.envelope-pocket {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #eadbca;
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 5px;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: #d4bda5;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top center;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #79513f;
+  color: #fff4e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: opacity 0.3s ease;
+}
+
+.envelope-ribbon {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 12px;
+  transform: translateX(-50%);
+  background: rgba(255, 248, 235, 0.55);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.envelope-screen.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-screen.is-opening .envelope-card {
+  transform: translateY(-65px);
+}
+
+.envelope-screen.is-opening .envelope-seal,
+.envelope-screen.is-opening .envelope-ribbon {
+  opacity: 0;
+}
+
+.envelope-open-text {
+  display: block;
+  margin-top: 28px;
+  color: #795b4b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.envelope-names {
+  margin-top: 35px;
+  color: #684536;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.hero {
+  transition: opacity 0.8s ease;
+}
+
+.hero.invitation-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-screen,
+  .envelope-flap,
+  .envelope-card,
+  .hero {
+    transition-duration: 0.2s;
+  }
+}
+
+
   </style>
 </head>
 
 <body>
 
-  <!-- ACCUEIL -->
-  <section class="hero">
+<!-- ECRAN D'OUVERTURE -->
+<div class="envelope-screen" id="envelopeScreen">
+
+  <p class="envelope-message">Une invitation pour vous</p>
+
+  <button class="envelope-button" id="openInvitation"
+          aria-label="Ouvrir notre invitation">
+
+    <div class="envelope-art">
+
+      <div class="envelope-back"></div>
+
+      <div class="envelope-card">
+        <span>M</span>
+        <small>&</small>
+        <span>F</span>
+      </div>
+
+      <div class="envelope-pocket"></div>
+
+      <div class="envelope-flap"></div>
+
+      <div class="envelope-seal">M ♥ F</div>
+
+      <div class="envelope-ribbon"></div>
+
+    </div>
+
+    <span class="envelope-open-text">
+      Toucher pour ouvrir
+    </span>
+
+  </button>
+
+  <p class="envelope-names">Moussa & Fatima</p>
+
+</div>
+ <!-- ACCUEIL -->
+
+  <section class="hero invitation-hidden">
     <div class="corner-flower flower-top">
   <svg viewBox="0 0 200 200" aria-hidden="true">
     <!-- Tiges -->
@@ -426,51 +694,82 @@
   </section>
 
   <!-- FUTURE PHOTO -->
-  <section class="photo-section reveal">
-    <div class="container">
-      <p class="section-subtitle">Notre histoire commence</p>
+ <section class="photo-section reveal">
+  <div class="container">
+    <p class="section-subtitle">Notre histoire commence</p>
+    <h2 class="section-title">Quelques instants à deux</h2>
 
-      <div class="photo-placeholder">
-        Notre photo pré-wedding bientôt ici 🤎
-      </div>
+    <div class="photo-gallery">
+      <img src="photos/photo1.jpeg" alt="Moussa et Fatima - Photo 1">
+      <img src="photos/photo3.jpeg" alt="Moussa et Fatima - Photo 3">
+      <img src="photos/photo4.jpeg" alt="Moussa et Fatima - Photo 4">
+      <img src="photos/photo5.jpeg" alt="Moussa et Fatima - Photo 5">
+      <img src="photos/photo6.jpeg" alt="Moussa et Fatima - Photo 6">
+      <img src="photos/photo7.jpeg" alt="Moussa et Fatima - Photo 7">
+      
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- PROGRAMME -->
-  <section id="programme" class="reveal">
-    <div class="container">
+<section id="programme" class="reveal">
+  <div class="container">
 
-      <h2 class="section-title">Notre programme</h2>
-      <p class="flower">❀ ❀ ❀</p>
-      <p class="section-subtitle">Dates à retenir</p>
+    <h2 class="section-title">Notre programme</h2>
+    <p class="flower">❀ ❀ ❀</p>
+    <p class="section-subtitle">Dates à retenir</p>
 
-      <div class="program">
+    <div class="program">
 
-        <div class="card">
-          <p class="day">Vendredi 18 décembre 2026</p>
-          <h3 class="event">Méga Khadara Diouma</h3>
-        </div>
+      <div class="card">
+        <p class="day">Vendredi 18 décembre 2026</p>
+        <h3 class="event">Méga Khadara Diouma</h3>
+        <p class="details">
+          <a class="location-link" href="https://www.google.com/maps?q=13.748972,-15.775639"
+             target="_blank" rel="noopener noreferrer">
+            <span>⌖</span> Voir la localisation: Nioro du Rip
+          </a>
+        </p>
+      </div>
 
-        <div class="card">
-          <p class="day">Samedi 19 décembre 2026</p>
-          <h3 class="event">Henné Time</h3>
-          <p class="details">Animation : Guél & Ngoyane</p>
-        </div>
+      <div class="card">
+        <p class="day">Samedi 19 décembre 2026</p>
+        <h3 class="event">Henné Time</h3>
+        <p class="details">Animation : Guél & Ngoyane</p>
+        <p class="details">
+          <a class="location-link" href="https://www.google.com/maps?q=13.748972,-15.775639"
+             target="_blank" rel="noopener noreferrer">
+            <span>⌖</span> Voir la localisation: Nioro du Rip
+          </a>
+        </p>
+      </div>
 
-        <div class="card">
-          <p class="day">Dimanche 20 décembre 2026</p>
-          <h3 class="event">Réception de mariage</h3>
-        </div>
+      <div class="card">
+        <p class="day">Dimanche 20 décembre 2026</p>
+        <h3 class="event">Réception de mariage</h3>
+        <p class="details">
+          <a class="location-link" href="https://www.google.com/maps?q=13.748972,-15.775639"
+             target="_blank" rel="noopener noreferrer">
+            <span>⌖</span> Voir la localisation: Nioro du Rip
+          </a>
+        </p>
+      </div>
 
-        <div class="card">
-          <p class="day">Lundi 21 décembre 2026</p>
-          <h3 class="event">Céremonie de Thiéte</h3>
-        </div>
-
+      <div class="card">
+        <p class="day">Lundi 21 décembre 2026</p>
+        <h3 class="event">Céremonie de Thiéte</h3>
+        <p class="details">
+          <a class="location-link" href="https://www.google.com/maps?q=14.780724,-17.111347"
+             target="_blank" rel="noopener noreferrer">
+            <span>⌖</span> Voir la localisation: Keur Moussa, Sébikotane
+          </a>
+        </p>
       </div>
 
     </div>
-  </section>
+
+  </div>
+</section>
 
   <!-- INFORMATION RÉCEPTION -->
   <section class="notice-section reveal">
@@ -593,7 +892,30 @@
 
     window.addEventListener('scroll', revealOnScroll);
     revealOnScroll();
+
+    /* OUVERTURE DE L'INVITATION */
+const envelopeScreen = document.getElementById("envelopeScreen");
+const openInvitation = document.getElementById("openInvitation");
+
+document.body.style.overflow = "hidden";
+
+openInvitation.addEventListener("click", function () {
+
+  envelopeScreen.classList.add("is-opening");
+
+  setTimeout(function () {
+    envelopeScreen.classList.add("is-done");
+
+    document.querySelector(".hero")
+      .classList.remove("invitation-hidden");
+
+    document.body.style.overflow = "";
+
+  }, 1500);
+
+});
   </script>
+  
 
 </body>
 </html>
